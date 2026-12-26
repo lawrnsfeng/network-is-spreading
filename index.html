@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1b1b1b">
+    <title>Network Is Spreading</title>
+
+    
+<script type="module">
+import init, * as bindings from '/network-is-spreading/nis-web-729fd03fb609d798.js';
+const wasm = await init({ module_or_path: '/network-is-spreading/nis-web-729fd03fb609d798_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    <base href="/network-is-spreading/" />
+    <!-- MegaMan's emblem, written by `python -m bnsf.ui`; resolves against the base above. -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+    
+
+    <!-- DEPLOY BUILD: generated from index.html; keep the two in step. It never copies the HD tree
+         (LC files are not redistributed); the app reads the meta below and skips same-origin HD.
+         The owner's assets link still works. -->
+    <meta name="nis-art-hd" content="disabled" />
+    <!-- No plain art (#194, D40): the community art, the story (#101) and each game's chip texts
+         ship only inside the encrypted bundles `python -m bnsf.bundle` writes; the app opens them. -->
+    <meta name="nis-art-bundles" content="b" />
+    
+    <!-- Fetched when the game text language leaves English: the Noto Sans CJK subset with its
+         OFL licence. -->
+    
+
+    <style>
+        html, body { overflow: hidden; margin: 0 !important; padding: 0 !important; height: 100%; width: 100%; background: #1b1b1b; }
+        canvas { margin: 0 auto; display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .centered { margin: 0 auto; display: block; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                    color: #e6e9ef; font-size: 20px; font-family: Helvetica, sans-serif; text-align: center; }
+    </style>
+<link rel="modulepreload" href="/network-is-spreading/nis-web-729fd03fb609d798.js" crossorigin="anonymous" integrity="sha384-bbr2mZhvMFXs8CAT/QY5eEzat5qVXzu6+fGyBWyKkktaUGx21pFl9YLTDOz5RTDA"><link rel="preload" href="/network-is-spreading/nis-web-729fd03fb609d798_bg.wasm" crossorigin="anonymous" integrity="sha384-LayjxvpZRdP/jIq5I5UIq3wkk8fe8PuD9Lr2ULM98PqAbswbVPbqGd8Ze8rFwZxZ" as="fetch" type="application/wasm"></head>
+<body>
+    <canvas id="nis_canvas"></canvas>
+    <div class="centered" id="loading_text">
+        <noscript>You need JavaScript to use this app.</noscript>
+        <p>Loading…</p>
+    </div>
+</body>
+</html>
