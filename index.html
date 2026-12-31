@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1b1b1b">
+    <title>Network Is Spreading</title>
+
+    
+<script type="module">
+async function __trunkInitializer(init, source, sourceSize, initializer, initWithObject) {
+  if (initializer === undefined) {
+    return await init(initWithObject ? { module_or_path: source } : source);
+  }
+
+  const {
+    onStart, onProgress, onComplete, onSuccess, onFailure
+  } = initializer;
+
+  onStart?.();
+
+  const response = fetch(source)
+      .then((response) => {
+        const reader = response.body.getReader();
+        const headers = response.headers;
+        const status = response.status;
+        const statusText = response.statusText;
+
+        const total = sourceSize;
+        let current = 0;
+
+        const stream = new ReadableStream({
+          start(controller) {
+            function push() {
+              reader.read().then(({done, value}) => {
+                if (done) {
+                  onProgress?.({current: total, total});
+                  controller.close();
+                  return;
+                }
+
+                current += value.byteLength;
+                onProgress?.({current, total});
+                controller.enqueue(value);
+                push();
+              });
+            }
+
+            push();
+          },
+        });
+
+        return {
+          stream, init: {
+            headers, status, statusText
+          }
+        };
+      })
+      .then(({stream, init}) =>
+          new Response(stream, init),
+      );
+
+  return init(initWithObject ? { module_or_path: response } : response)
+      .then((value) => {
+        onComplete?.();
+        onSuccess?.(value);
+        return value;
+      }, (reason) => {
+        onComplete?.();
+        onFailure?.(reason);
+        return reason;
+      });
+}
+
+
+import init, * as bindings from '/network-is-spreading/nis-web-b90e01480fdefbfe.js';
+import initializer from '/network-is-spreading/a71bd30ace26ee9e-loading.js';
+
+const wasm = await __trunkInitializer(init, '/network-is-spreading/nis-web-b90e01480fdefbfe_bg.wasm', 18164314, initializer(), true);
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    <!-- The wasm's size in bytes, written by the post_build hook (wasm-size.sh) for the boot bar (#735). -->
+    <meta name="nis-wasm-size" content="14376456" />
+    <base href="/network-is-spreading/" />
+    <!-- MegaMan's emblem, written by `python -m bnsf.pipeline.ui`; resolves against the base above. -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+    
+
+    <!-- DEPLOY BUILD: generated from index.html; keep the two in step. It never copies the HD tree
+         (LC files are not redistributed); the app reads the meta below and skips same-origin HD.
+         The owner's assets link still works. -->
+    <meta name="nis-art-hd" content="disabled" />
+    <!-- No plain art (#194, D40): the community art, the story (#101) and each game's chip texts
+         ship only inside the encrypted bundles `python -m bnsf.pipeline.bundle` writes; the app opens them. -->
+    <meta name="nis-art-bundles" content="b" />
+    
+    <!-- Fetched when the game text language leaves English: the Noto Sans CJK subset with its
+         OFL licence. -->
+    
+
+    <style>
+        html, body { overflow: hidden; margin: 0 !important; padding: 0 !important; height: 100%; width: 100%; background: #1b1b1b; }
+        canvas { margin: 0 auto; display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .centered { margin: 0 auto; display: block; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                    color: #e6e9ef; font-size: 20px; font-family: Helvetica, sans-serif; text-align: center; }
+        /* Boot (#735): MegaMan's emblem pulsing over the wasm download's byte bar; still under reduced motion. */
+        .emblem { display: block; margin: 0 auto; width: 64px; height: 64px; image-rendering: pixelated;
+                  animation: pulse 1.2s ease-in-out infinite; }
+        @keyframes pulse { 50% { transform: scale(1.12); filter: brightness(1.35) drop-shadow(0 0 4px #f80); } }
+        @media (prefers-reduced-motion: reduce) { .emblem { animation: none; } }
+        .bar { width: 240px; max-width: 70vw; height: 6px; margin: 20px auto 0; background: #0008;
+               border: 1px solid #9cf8; border-radius: 4px; overflow: hidden; }
+        .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3af, #9ff); }
+    </style>
+<link rel="modulepreload" href="/network-is-spreading/nis-web-b90e01480fdefbfe.js" crossorigin="anonymous" integrity="sha384-wla7vs8ijNyBiB5MewEwjS53lHnbvDoYyCpBore13IjPYZfVer7tNPop6uU7yYr2"><link rel="modulepreload" href="/network-is-spreading/a71bd30ace26ee9e-loading.js" crossorigin="anonymous" integrity="sha384-n7pAy90ZZVGUpKMEmS6xrpHiX6nKbzFZ+yff3j9KEN1Xpd1frKfxu2xwl0WOmZxy"><link rel="preload" href="/network-is-spreading/nis-web-b90e01480fdefbfe_bg.wasm" crossorigin="anonymous" integrity="sha384-NM7p/RhBqVINoGHVquAuMFl8wcGHHC/4Urcz0cBAnJB+baaHkn329IigEJKwbw6R" as="fetch" type="application/wasm"></head>
+<body>
+    <canvas id="nis_canvas"></canvas>
+    <div class="centered" id="loading_text">
+        <noscript>You need JavaScript to use this app.</noscript>
+        <img class="emblem" src="favicon.png" alt="" />
+        <div class="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    </div>
+</body>
+</html>
